@@ -45,39 +45,29 @@
 </div>
 <div id="toast">已複製連結</div>
 <script>
-const images = [
-  "energy-wallpaper-1.jpg",
-  "energy-wallpaper-2.jpg",
-  "energy-wallpaper-3.jpg"
-];
-const phrases = [
-  "這股流動剛剛成形",
-  "只屬於你點下去的瞬間",
-  "傳出去，讓它繼續走",
-  "能量已落下",
-  "這張牌想被看見"
-];
-function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+const images = ["energy-wallpaper-1.jpg","energy-wallpaper-2.jpg","energy-wallpaper-3.jpg"];
+const phrases = ["這股流動剛剛成形","只屬於你點下去的瞬間","傳出去，讓它繼續走","能量已落下","這張牌想被看見"];
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function generate(){
   document.getElementById("art").src = pick(images);
   document.getElementById("phrase").textContent = pick(phrases);
-  document.getElementById("intro").style.display = "none";
-  document.getElementById("stage").style.display = "block";
+  document.getElementById("intro").style.display="none";
+  document.getElementById("stage").style.display="block";
 }
 function share(){
   const url = location.href.split("?")[0];
   const text = "我剛掉出一張能量牌，你也點一下看看會得到什麼 → " + url;
   navigator.clipboard.writeText(text).then(()=>{
-    const t = document.getElementById("toast");
+    const t=document.getElementById("toast");
     t.classList.add("show");
-    setTimeout(()=>t.classList.remove("show"), 2000);
+    setTimeout(()=>t.classList.remove("show"),2000);
   }).catch(()=>{});
 }
 function again(){
-  document.getElementById("stage").style.display = "none";
-  document.getElementById("intro").style.display = "block";
+  document.getElementById("stage").style.display="none";
+  document.getElementById("intro").style.display="block";
 }
-document.getElementById("intro").onclick = generate;
+document.getElementById("intro").onclick=generate;
 </script>
 </body>
 </html>
